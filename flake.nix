@@ -19,6 +19,12 @@
       perSystem =
         { pkgs, ... }:
         {
+          packages = {
+            graalvm-21 = pkgs.callPackage ./pkgs/graalvm-21.nix { };
+            ninjabrain-bot = pkgs.callPackage ./pkgs/ninjabrain-bot.nix { };
+            waywork = pkgs.callPackage ./pkgs/waywork.nix { };
+          };
+
           formatter = pkgs.nixfmt-tree;
         };
     };
