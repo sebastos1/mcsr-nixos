@@ -45,7 +45,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "Stronghold calculator for Minecraft speedrunning";
     homepage = "https://github.com/Ninjabrain1/Ninjabrain-Bot";
-    license = lib.licenses.mit;
+    license = lib.licenses.gpl3;
     platforms = lib.platforms.linux;
     mainProgram = "ninjabrain-bot";
   };
