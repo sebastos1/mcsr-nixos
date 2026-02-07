@@ -9,12 +9,16 @@
   };
 
   outputs =
-    { flake-parts, ... }@inputs:
+    { self, flake-parts, ... }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "x86_64-linux"
         "aarch64-linux"
       ];
+
+      flake.nixosModules = {
+        waywall = import ./modules/waywall.nix self;
+      };
 
       perSystem =
         { pkgs, ... }:
