@@ -25,6 +25,7 @@
         {
           packages = {
             graalvm-21 = pkgs.callPackage ./pkgs/graalvm-21.nix { };
+            lingle = pkgs.callPackage ./pkgs/lingle.nix { };
             modcheck = pkgs.callPackage ./pkgs/modcheck.nix { };
             ninjabrain-bot = pkgs.callPackage ./pkgs/ninjabrain-bot.nix { };
             paceman-tracker = pkgs.callPackage ./pkgs/paceman-tracker.nix { };
