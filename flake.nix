@@ -24,6 +24,7 @@
         { pkgs, ... }:
         {
           packages = {
+            advancely = pkgs.callPackage ./pkgs/advancely.nix { };
             graalvm-21 = pkgs.callPackage ./pkgs/graalvm-21.nix { };
             lingle = pkgs.callPackage ./pkgs/lingle.nix { };
             modcheck = pkgs.callPackage ./pkgs/modcheck.nix { };
