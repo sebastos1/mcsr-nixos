@@ -9,6 +9,7 @@
   makeWrapper,
   temurin-bin-17,
   java ? temurin-bin-17,
+  extraJavaArgs ? [ "-Dawt.useSystemAAFontSettings=on" ],
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "ninjabrain-bot";
@@ -29,7 +30,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     install -Dm644 $src $out/share/ninjabrain-bot/ninjabrain-bot.jar
 
     makeWrapper ${lib.getExe java} $out/bin/ninjabrain-bot \
-        --add-flags "-Dawt.useSystemAAFontSettings=on -jar $out/share/ninjabrain-bot/ninjabrain-bot.jar" \
+        --add-flags "${lib.escapeShellArgs extraJavaArgs} -jar $out/share/ninjabrain-bot/ninjabrain-bot.jar" \
         --prefix LD_LIBRARY_PATH : ${
           lib.makeLibraryPath [
             libx11
